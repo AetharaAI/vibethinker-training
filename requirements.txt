@@ -1,0 +1,32 @@
+# VibeThinker-1.5B Fine-Tuning Requirements
+# AetherPro Technologies LLC
+
+# Core training dependencies
+torch>=2.1.0
+transformers>=4.54.0
+accelerate>=0.25.0
+peft>=0.7.0
+bitsandbytes>=0.41.0
+datasets>=2.14.0
+
+# Optimization & monitoring
+tensorboard>=2.15.0
+wandb>=0.16.0  # Optional: for cloud logging
+tqdm>=4.66.0
+
+# Data processing
+pandas>=2.1.0
+numpy>=1.24.0
+
+# Inference (post-training)
+vllm>=0.10.1  # For production deployment
+sglang>=0.4.9  # Alternative inference engine
+
+# Utilities
+safetensors>=0.4.0
+sentencepiece>=0.1.99
+protobuf>=4.25.0
+
+# Development
+ipython>=8.18.0
+jupyter>=1.0.0

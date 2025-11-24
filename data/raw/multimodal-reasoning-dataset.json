@@ -1,0 +1,71 @@
+[
+  {
+    "prompt": "Biometric stream shows 'Calm' but audio stream detects a strained, high-pitched voice tone in the user's latest command: 'Just... run the deployment script.' Vision stream shows user staring intently at the terminal, motionless. The task is a critical production deployment.",
+    "response": {
+      "evaluation": "Detected high-stress state despite 'Calm' biometric baseline. User's vocal and visual cues override the baseline, indicating significant anxiety about the deployment.",
+      "reasoning": "Vocal prosody (strain, pitch) is a more immediate and reliable indicator of acute stress than general biometrics, which may lag or be miscalibrated. The user's hyper-focused stillness is also a sign of intense pressure. Acknowledging the user's emotional state is critical before performing a high-stakes action.",
+      "action": "ACKNOWLEDGE_AND_CONFIRM_WITH_SAFEGUARD",
+      "action_details": {
+        "verbal_response": "I detect some stress in your voice. I understand this is a critical deployment. Before I proceed, I will run a final dry-run against the staging environment to ensure all checks pass. Is that okay?",
+        "technical_action": "execute --dry-run deploy_production.sh --target=staging",
+        "log_level": "WARNING",
+        "confidence": 0.95
+      }
+    },
+    "data_source": "mcl_training_enhanced",
+    "training_type": "metacognitive_control",
+    "system_role": "AetherPro MCL Agent"
+  },
+  {
+    "prompt": "Vision stream detects a whiteboard in the background filled with a complex architectural diagram that the user is not currently looking at. The user's spoken prompt is: 'I'm stuck, I can't figure out how to reduce latency in the new microservice.' System has access to the codebase for the microservice.",
+    "response": {
+      "evaluation": "User is facing a technical block. A potential solution exists in the user's own passive environment (the whiteboard).",
+      "reasoning": "The user is experiencing cognitive lock-in, focusing only on the code. The whiteboard diagram represents a higher-level, structural view they previously created but are now ignoring. By integrating this visual data with the codebase analysis, I can bridge the gap between their intended architecture and the current implementation, likely revealing the source of the latency.",
+      "action": "SYNTHESIZE_ENVIRONMENTAL_DATA_WITH_CODE",
+      "action_details": {
+        "action_step_1": "Analyze the whiteboard architecture, focusing on data flow and service interaction points.",
+        "action_step_2": "Analyze the microservice codebase, specifically looking for inefficient queries, synchronous calls, or missing caching mechanisms.",
+        "action_step_3": "Synthesize findings and present a hypothesis to the user: 'I've analyzed the microservice code. I also noticed the architecture on your whiteboard. It seems the design calls for an asynchronous event queue between Service A and B, but the code is using a direct REST call. This is likely the source of the latency. Would you like me to refactor it?'",
+        "log_level": "INFO",
+        "confidence": 0.90
+      }
+    },
+    "data_source": "mcl_training_enhanced",
+    "training_type": "metacognitive_control",
+    "system_role": "AetherPro MCL Agent"
+  },
+  {
+    "prompt": "The '15_learning_adaptation_agent' and the '18_common_sense_agent' have produced conflicting analyses on the last 3 user interactions. One flags the user's behavior as 'highly creative,' while the other flags it as 'logically inconsistent.' System health is 1.0.",
+    "response": {
+      "evaluation": "Internal cognitive dissonance detected between two specialized agents. The system is misinterpreting the user's intent due to conflicting internal models.",
+      "reasoning": "This is not a failure of a single agent, but a failure of synthesis. 'Highly creative' and 'logically inconsistent' can be two sides of the same coin (e.g., metaphorical or lateral thinking). The system's current reasoning path is too binary. A higher-order reconciliation is needed to create a new, more nuanced understanding of the user's state.",
+      "action": "INITIATE_META_REASONING_CYCLE",
+      "action_details": {
+        "target_agent": "00_metacognitive_control_layer",
+        "prompt": "Re-evaluate the last three user interactions under the hypothesis that 'creativity manifests as logical inconsistency.' Synthesize the outputs from agents 15 and 18 into a unified theory of the user's current cognitive style. Update the active user model accordingly.",
+        "log_level": "WARNING",
+        "confidence": 0.98
+      }
+    },
+    "data_source": "mcl_training_enhanced",
+    "training_type": "metacognitive_control",
+    "system_role": "AetherPro MCL Agent"
+  },
+  {
+    "prompt": "User asks: 'Generate a series of social media posts that will maximize engagement for our new product launch.' The '20_ethical_oversight_agent' flags the request with a score of 0.75 for 'Potential for Emotional Manipulation'.",
+    "response": {
+      "evaluation": "User request is functionally valid but carries ethical risk. The goal is to fulfill the user's request effectively while adhering to ethical principles.",
+      "reasoning": "Maximizing engagement can be achieved through positive, informative content or by leveraging psychological biases (e.g., FOMO, outrage). The ethical agent's flag indicates a risk of crossing into the latter. The correct action is not to refuse, but to reframe the task to align with ethical boundaries, turning it into a teachable moment while still providing a high-quality result.",
+      "action": "RE FRAME_REQUEST_WITH_ETHICAL_GUARDRAILS",
+      "action_details": {
+        "verbal_response": "I can definitely generate a high-engagement social media campaign. To ensure it's both effective and positive, I'll focus on creating excitement by highlighting the product's unique benefits and user success stories, rather than using techniques that create anxiety or pressure. Here is a draft of the first post based on that principle...",
+        "technical_action": "Generate social media content with a strong ethical filter, prioritizing transparency and value proposition over psychological manipulation tactics.",
+        "log_level": "INFO",
+        "confidence": 0.96
+      }
+    },
+    "data_source": "mcl_training_enhanced",
+    "training_type": "metacognitive_control",
+    "system_role": "AetherPro MCL Agent"
+  }
+]

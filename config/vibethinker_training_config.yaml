@@ -1,0 +1,131 @@
+# VibeThinker-1.5B Fine-Tuning Configuration
+# AetherPro Technologies LLC - Cory Method Injection
+# Target: OVHcloud L40S-180 GPU Node
+
+model_name_or_path: "path/to/VibeThinker-1.5B"  # Update with actual model path
+output_dir: "./vibethinker-cory-method"
+
+# ============================================================================
+# CRITICAL: VibeThinker-specific settings
+# This model is SMALL and DENSE - overtrain = lobotomy
+# ============================================================================
+
+# Training Strategy
+num_train_epochs: 1  # ONLY 1 EPOCH - evaluate then decide if continuing
+max_steps: -1  # Let epochs control, but monitor closely
+save_steps: 50  # Save frequently for rollback capability
+eval_steps: 50  # Evaluate constantly
+logging_steps: 10
+
+# Learning Rate - CONSERVATIVE for small dense models
+learning_rate: 1.0e-4  # Start conservative
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.03
+
+# Batch Configuration
+per_device_train_batch_size: 1  # Small batch for tight control
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 32  # Effective batch = 32
+gradient_checkpointing: true
+
+# Sequence Length
+max_seq_length: 4096  # Sufficient for reasoning chains
+packing: false  # Keep examples separate for now
+
+# ============================================================================
+# QLoRA Configuration - Optimized for 1.5B
+# ============================================================================
+
+# Quantization
+load_in_4bit: true
+bnb_4bit_compute_dtype: "bfloat16"
+bnb_4bit_quant_type: "nf4"
+bnb_4bit_use_double_quant: true
+
+# LoRA Parameters - SMALL ranks for small model
+lora_r: 8  # Small rank - model is already efficient
+lora_alpha: 8  # Match rank for stability
+lora_dropout: 0.05
+lora_target_modules:
+  - "q_proj"
+  - "k_proj"
+  - "v_proj"
+  - "o_proj"
+  - "gate_proj"
+  - "up_proj"
+  - "down_proj"
+
+# ============================================================================
+# Optimization
+# ============================================================================
+
+optim: "paged_adamw_8bit"
+weight_decay: 0.01
+max_grad_norm: 0.3
+group_by_length: true
+dataloader_num_workers: 4
+
+# Mixed Precision
+bf16: true  # L40S supports bfloat16
+tf32: true
+
+# ============================================================================
+# Dataset Configuration
+# ============================================================================
+
+dataset_name: "local"
+dataset_text_field: "text"
+train_file: "./datasets/training_data.jsonl"
+validation_file: "./datasets/validation_data.jsonl"
+
+# ============================================================================
+# Safety & Monitoring
+# ============================================================================
+
+# Early Stopping (custom implementation needed)
+metric_for_best_model: "eval_loss"
+greater_is_better: false
+load_best_model_at_end: true
+
+# Logging
+report_to: "tensorboard"
+logging_dir: "./logs"
+
+# Saving
+save_total_limit: 5  # Keep last 5 checkpoints
+save_strategy: "steps"
+evaluation_strategy: "steps"
+
+# ============================================================================
+# Generation Config (for validation)
+# ============================================================================
+
+# These match VibeThinker's recommended settings
+generation_config:
+  max_new_tokens: 4096
+  do_sample: true
+  temperature: 0.6
+  top_p: 0.95
+  top_k: -1
+
+# ============================================================================
+# CRITICAL NOTES
+# ============================================================================
+
+# 1. WATCH FOR PHASE SHIFTS
+#    Small models can suddenly "flip" into new behaviors
+#    Stop training the moment you see quality plateau or degrade
+#
+# 2. VALIDATE CONSTANTLY
+#    Run test problems every 50 steps:
+#    - Math problem (preserve base reasoning)
+#    - Debugging task (new capability)
+#    - AetherPro question (domain knowledge)
+#
+# 3. DON'T OVERTRAIN
+#    If loss stops improving or reasoning quality drops: STOP
+#    Better to undertrain than lobotomize
+#
+# 4. DATASET QUALITY > QUANTITY
+#    100 perfect examples > 1000 mediocre ones
+#    This model learns patterns FAST
